@@ -9,7 +9,6 @@ Technologies:
   - Typescript
   - PostgreSQL
   - TailwindCSS
-  - GitHub_Actions
 ---
 
-A board game price comparison site for Singapore that shows the cheapest copy of a game, which shops have it in stock, and its price history. Scrapers run daily on GitHub Actions to collect listings from local shops, and every listing is matched to its BoardGameGeek entry, including bundles that link to several games.
+A price comparison platform that tracks board game prices and stock across more than a dozen Singapore shops and marketplaces, with price history and recent price drops for every game. Scrapers detect each shop's platform automatically and run daily, with safeguards so a failed run never wipes out live listings. An LLM matching pipeline links every listing to its BoardGameGeek entry, auto-accepting confident matches and queueing the rest for review, bundles included, and a public price API built on it feeds competitor pricing into MeepleWares.
