@@ -2,6 +2,7 @@
 import { getSortedContentFromCollection } from "@/utils/content";
 import type {ProjectFrontmatter } from "@/types/collections";
 import { getEntries } from "astro:content";
+import TechStack from "@/components/TechStack.astro";
 
 const allProjectsContent =
   await getSortedContentFromCollection<ProjectFrontmatter>(
@@ -31,17 +32,7 @@ const allProjectsContent =
           <h3>{experience.Title}</h3>
         )}
         <experience.Content />
-        <p id="technologies">
-            <strong>
-            Tech Stack:&nbsp;
-            </strong>
-            {experience.Technologies.map((technology) => (
-              <a href={technology.data.URL} target="_blank">
-                {technology.data.Title.trim()}
-              </a>
-              <span>&nbsp;</span>
-            ))}
-        </p>
+        <TechStack technologies={experience.Technologies} />
       </div>
     ))
   }
@@ -50,14 +41,12 @@ const allProjectsContent =
   <style>
     section {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      /* min() keeps a card from being wider than a narrow phone screen. */
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
       gap: 1rem;
 
-      #technologies {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: flex-start;
+      > div {
+        min-width: 0;
       }
     }
   </style>
