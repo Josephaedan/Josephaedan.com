@@ -7,30 +7,31 @@ import {
   TechnologyFrontmatter,
 } from "@/types/collections";
 import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
 
 // 2. Define your collection(s)
 const educationCollection = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "*.md", base: "./src/content/education", generateId: ({ entry }) => entry.replace(/\.[^.]+$/, "") }),
   schema: EducationFrontmatter,
 });
 
 const technologiesCollection = defineCollection({
-  type: "data",
+  loader: glob({ pattern: "*.json", base: "./src/content/technologies", generateId: ({ entry }) => entry.replace(/\.[^.]+$/, "") }),
   schema: TechnologyFrontmatter,
 });
 
 const experienceCollection = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "*.md", base: "./src/content/experience", generateId: ({ entry }) => entry.replace(/\.[^.]+$/, "") }),
   schema: ExperienceFrontmatter,
 });
 
 const achievementsCollection = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "*.md", base: "./src/content/achievements", generateId: ({ entry }) => entry.replace(/\.[^.]+$/, "") }),
   schema: AchievementFrontmatter,
 });
 
 const projectsCollection = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "*.md", base: "./src/content/projects", generateId: ({ entry }) => entry.replace(/\.[^.]+$/, "") }),
   schema: ProjectFrontmatter,
 });
 

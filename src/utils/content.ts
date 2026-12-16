@@ -1,5 +1,5 @@
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
-import { getCollection, type ContentEntryMap } from "astro:content";
+import { getCollection, render, type DataEntryMap } from "astro:content";
 
 type MarkdownContent = {
   Content: AstroComponentFactory;
@@ -9,7 +9,7 @@ type MarkdownContent = {
  * Gets content from a collection sorted by a key
  */
 export async function getSortedContentFromCollection<ContentType>(
-  collection: keyof ContentEntryMap,
+  collection: keyof DataEntryMap,
   key?: string
 ): Promise<(ContentType & MarkdownContent)[]> {
   const entries = await getCollection(collection);
@@ -24,7 +24,7 @@ export async function getSortedContentFromCollection<ContentType>(
   }
   return Promise.all(
     entries.map(async (entry) => {
-      const { Content } = await entry.render();
+      const { Content } = await render(entry);
       return {
         ...entry.data,
         Content,
