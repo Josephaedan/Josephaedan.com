@@ -12,7 +12,7 @@ export type EducationFrontmatter = z.infer<typeof EducationFrontmatter>;
 export const TechnologyFrontmatter = z.object({
   Title: z.string(),
   Subtitle: z.string(),
-  URL: z.string().url(),
+  URL: z.url(),
 });
 export type TechnologyFrontmatter = z.infer<typeof TechnologyFrontmatter>;
 
@@ -34,7 +34,7 @@ export type AchievementFrontmatter = z.infer<typeof AchievementFrontmatter>;
 
 export const ProjectFrontmatter = z.object({
   Title: z.string(),
-  URL: z.string().url(),
+  URL: z.url(),
   Date: z.string(),
   Published: z.date(),
   Technologies: z.array(reference("technologies")),
