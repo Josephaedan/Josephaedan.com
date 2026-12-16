@@ -2,6 +2,7 @@
 import { getSortedContentFromCollection } from "@/utils/content";
 import { type ExperienceFrontmatter } from "@/types/collections";
 import { getEntries } from "astro:content";
+import TechStack from "@/components/TechStack.astro";
 
 const allExperienceContent =
   await getSortedContentFromCollection<ExperienceFrontmatter>(
@@ -31,19 +32,7 @@ const allExperienceContent =
           <span>{experience.Date}</span>
         </p>
         <experience.Content />
-        <ul>
-          <li>
-            <strong>
-            Tech Stack:
-            </strong>
-            {experience.Technologies.map((technology) => (
-              <a href={technology.data.URL} target="_blank">
-                {technology.data.Title.trim()}
-              </a>
-              <span>&nbsp;</span>
-            ))}
-          </li>
-        </ul>
+        <TechStack technologies={experience.Technologies} />
       </div>
     ))
   }
