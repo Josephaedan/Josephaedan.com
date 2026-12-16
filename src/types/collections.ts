@@ -34,7 +34,7 @@ export type AchievementFrontmatter = z.infer<typeof AchievementFrontmatter>;
 
 export const ProjectFrontmatter = z.object({
   Title: z.string(),
-  URL: z.url(),
+  URL: z.url().optional(),
   Date: z.string(),
   Published: z.date(),
   Technologies: z.array(reference("technologies")),

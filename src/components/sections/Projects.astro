@@ -25,7 +25,11 @@ const allProjectsContent =
   {
     allProjectsContent.map((experience) => (
       <div>
-        <a href={experience.URL} target="_blank"><h3>{experience.Title}</h3></a>
+        {experience.URL ? (
+          <a href={experience.URL} target="_blank"><h3>{experience.Title}</h3></a>
+        ) : (
+          <h3>{experience.Title}</h3>
+        )}
         <experience.Content />
         <p id="technologies">
             <strong>
