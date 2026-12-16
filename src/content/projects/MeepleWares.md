@@ -1,8 +1,8 @@
 ---
 Title: MeepleWares
 URL: https://meeplewares.com
-Date: 'Oct 2026 - Present'
-Published: 2026-10-31
+Date: 'Jul 2025 - Present'
+Published: 2025-07-01
 Technologies:
   - WordPress
   - WooCommerce
