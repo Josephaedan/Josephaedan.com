@@ -1,12 +1,7 @@
 ---
-import { getSortedContentFromCollection } from "@/utils/content";
-import { type ExperienceFrontmatter } from "@/types/collections";
+import { getPortfolioEntries } from "@/lib/portfolio";
 
-const allAchievementsContent =
-  await getSortedContentFromCollection<ExperienceFrontmatter>(
-    "achievements",
-    "Published"
-  );
+const allAchievementsContent = await getPortfolioEntries("achievements");
 ---
 
 <h2>Achievements</h2>

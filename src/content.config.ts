@@ -1,46 +1,64 @@
-// 1. Import utilities from `astro:content`
-import {
-  AchievementFrontmatter,
-  EducationFrontmatter,
-  ExperienceFrontmatter,
-  ProjectFrontmatter,
-  TechnologyFrontmatter,
-} from "@/types/collections";
-import { defineCollection } from "astro:content";
+import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
-// 2. Define your collection(s)
-const educationCollection = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/education", generateId: ({ entry }) => entry.replace(/\.[^.]+$/, "") }),
-  schema: EducationFrontmatter,
-});
+/** A collection loaded from `src/content/<name>`, one entry per file, id = file name. */
+function fileCollection<Schema extends z.ZodType>(
+  name: string,
+  extension: "md" | "json",
+  schema: Schema
+) {
+  return defineCollection({
+    loader: glob({
+      pattern: `*.${extension}`,
+      base: `./src/content/${name}`,
+      generateId: ({ entry }) => entry.replace(/\.[^.]+$/, ""),
+    }),
+    schema,
+  });
+}
 
-const technologiesCollection = defineCollection({
-  loader: glob({ pattern: "*.json", base: "./src/content/technologies", generateId: ({ entry }) => entry.replace(/\.[^.]+$/, "") }),
-  schema: TechnologyFrontmatter,
-});
-
-const experienceCollection = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/experience", generateId: ({ entry }) => entry.replace(/\.[^.]+$/, "") }),
-  schema: ExperienceFrontmatter,
-});
-
-const achievementsCollection = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/achievements", generateId: ({ entry }) => entry.replace(/\.[^.]+$/, "") }),
-  schema: AchievementFrontmatter,
-});
-
-const projectsCollection = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/projects", generateId: ({ entry }) => entry.replace(/\.[^.]+$/, "") }),
-  schema: ProjectFrontmatter,
-});
-
-// 3. Export a single `collections` object to register your collection(s)
-//    This key should match your collection directory name in "src/content"
 export const collections = {
-  education: educationCollection,
-  technologies: technologiesCollection,
-  experience: experienceCollection,
-  achievements: achievementsCollection,
-  projects: projectsCollection,
+  technologies: fileCollection(
+    "technologies",
+    "json",
+    z.object({ Title: z.string(), Subtitle: z.string(), URL: z.url() })
+  ),
+  education: fileCollection(
+    "education",
+    "md",
+    z.object({
+      Title: z.string(),
+      Subtitle: z.string(),
+      Date: z.string(),
+      Published: z.date(),
+    })
+  ),
+  experience: fileCollection(
+    "experience",
+    "md",
+    z.object({
+      Title: z.string(),
+      Company: z.string(),
+      Date: z.string(),
+      Published: z.date(),
+      Technologies: z.array(reference("technologies")),
+    })
+  ),
+  achievements: fileCollection(
+    "achievements",
+    "md",
+    z.object({ Title: z.string(), Date: z.string(), Published: z.date() })
+  ),
+  projects: fileCollection(
+    "projects",
+    "md",
+    z.object({
+      Title: z.string(),
+      URL: z.url().optional(),
+      Date: z.string(),
+      Published: z.date(),
+      Technologies: z.array(reference("technologies")),
+    })
+  ),
 };

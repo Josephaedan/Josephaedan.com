@@ -1,16 +1,13 @@
 ---
-import type { ExperienceFrontmatter } from "@/types/collections";
-import { getSortedContentFromCollection } from "@/utils/content";
-const mostRecentExperience =
-  await getSortedContentFromCollection<ExperienceFrontmatter>(
-    "experience",
-    "Published"
-  ).then((content) => content[0]);
+import { site, linkLabel } from "@/site";
+import { getPortfolioEntries } from "@/lib/portfolio";
+
+const mostRecentExperience = await getPortfolioEntries("experience").then((content) => content[0]);
 ---
 
 <header>
   <div>
-    <h1>Joseph Aedan Marcus</h1>
+    <h1>{site.name}</h1>
     <p>
       <strong>I write code and design applications sometimes.</strong><br />
       Currently working as a {mostRecentExperience?.Title} at {
@@ -18,13 +15,12 @@ const mostRecentExperience =
       }
     </p>
     <small class="contact">
-      <a href="https://github.com/josephaedan" target="_blank"
-        >github.com/josephaedan</a
-      > |
-      <a href="https://www.linkedin.com/in/josephaedan/" target="_blank"
-        >linkedin.com/in/josephaedan</a
-      > |
-      <a href="mailto:josephaedan@gmail.com">josephaedan@gmail.com</a>
+      {site.socialLinks.map((url) => (
+        <>
+          <a href={url} target="_blank">{linkLabel(url)}</a> |{" "}
+        </>
+      ))}
+      <a href={`mailto:${site.email}`}>{site.email}</a>
     </small>
   </div>
 </header>

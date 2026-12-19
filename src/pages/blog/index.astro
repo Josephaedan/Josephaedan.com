@@ -1,11 +1,12 @@
 ---
+import { site } from "@/site";
 import Layout from "@/layouts/Layout.astro";
 import Footer from "@/components/sections/Footer.astro";
 import Header from "@/components/sections/Header.astro";
 import NavigationBar from "@/components/sections/Navigation.astro";
 ---
 
-<Layout title="Joseph Aedan Marcus">
+<Layout title={site.name}>
   <main>
     <Header />
     <NavigationBar />
