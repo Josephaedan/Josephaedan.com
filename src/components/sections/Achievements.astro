@@ -1,9 +1,9 @@
 ---
 import { getSortedContentFromCollection } from "@/utils/content";
-import { type ExperienceFrontmatter } from "@/types/collections";
+import type { CollectionEntry } from "astro:content";
 
 const allAchievementsContent =
-  await getSortedContentFromCollection<ExperienceFrontmatter>(
+  await getSortedContentFromCollection<CollectionEntry<"achievements">["data"]>(
     "achievements",
     "Published"
   );

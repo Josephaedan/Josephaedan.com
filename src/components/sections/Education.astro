@@ -1,9 +1,9 @@
 ---
 import { getSortedContentFromCollection } from "@/utils/content";
-import type { EducationFrontmatter } from "@/types/collections";
+import type { CollectionEntry } from "astro:content";
 
 const allEducationContent =
-  await getSortedContentFromCollection<EducationFrontmatter>(
+  await getSortedContentFromCollection<CollectionEntry<"education">["data"]>(
     "education",
     "Published"
   );

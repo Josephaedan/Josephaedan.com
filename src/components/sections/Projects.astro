@@ -1,11 +1,11 @@
 ---
 import { getSortedContentFromCollection } from "@/utils/content";
-import type {ProjectFrontmatter } from "@/types/collections";
+import type { CollectionEntry } from "astro:content";
 import { getEntries } from "astro:content";
 import TechStack from "@/components/TechStack.astro";
 
 const allProjectsContent =
-  await getSortedContentFromCollection<ProjectFrontmatter>(
+  await getSortedContentFromCollection<CollectionEntry<"projects">["data"]>(
     "projects",
     "Published"
   ).then((experiences) => {

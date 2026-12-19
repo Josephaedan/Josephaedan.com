@@ -1,8 +1,8 @@
 ---
-import type { ExperienceFrontmatter } from "@/types/collections";
+import type { CollectionEntry } from "astro:content";
 import { getSortedContentFromCollection } from "@/utils/content";
 const mostRecentExperience =
-  await getSortedContentFromCollection<ExperienceFrontmatter>(
+  await getSortedContentFromCollection<CollectionEntry<"experience">["data"]>(
     "experience",
     "Published"
   ).then((content) => content[0]);
