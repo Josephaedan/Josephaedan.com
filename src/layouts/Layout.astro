@@ -1,4 +1,6 @@
 ---
+import { site } from "@/site";
+
 interface Props {
   title: string;
 }
@@ -6,24 +8,20 @@ interface Props {
 const { title } = Astro.props;
 const baseUrl = import.meta.env.SITE;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
-const description =
-  "Portfolio of Joseph Aedan Marcus, a software developer and NUS Computer Science graduate: experience, projects and the tech stack behind each one.";
+const { description } = site;
 
 // Tells search engines who this site is about (schema.org Person).
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Joseph Aedan Marcus",
+  name: site.name,
   url: baseUrl,
   description,
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "National University of Singapore",
   },
-  sameAs: [
-    "https://github.com/josephaedan",
-    "https://www.linkedin.com/in/josephaedan/",
-  ],
+  sameAs: site.socialLinks,
 };
 ---
 
@@ -33,10 +31,10 @@ const personSchema = {
     <meta charset="UTF-8" />
     <meta name="theme-color" content="#fff" />
     <meta name="description" content={description} />
-    <meta name="author" content="Joseph Aedan Marcus" />
+    <meta name="author" content={site.name} />
     <meta name="keywords" content="Joseph, Aedan, Marcus, Portfolio" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta property="og:title" content="Joseph Aedan Marcus" />
+    <meta property="og:title" content={site.name} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
