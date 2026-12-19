@@ -1,12 +1,7 @@
 ---
-import { getSortedContentFromCollection } from "@/utils/content";
-import type { CollectionEntry } from "astro:content";
+import { getPortfolioEntries } from "@/lib/portfolio";
 
-const allAchievementsContent =
-  await getSortedContentFromCollection<CollectionEntry<"achievements">["data"]>(
-    "achievements",
-    "Published"
-  );
+const allAchievementsContent = await getPortfolioEntries("achievements");
 ---
 
 <h2>Achievements</h2>

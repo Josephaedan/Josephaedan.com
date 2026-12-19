@@ -7,7 +7,8 @@
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -18,5 +19,8 @@
   },
   "engines": {
     "node": "26.x"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }

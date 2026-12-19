@@ -1,12 +1,7 @@
 ---
-import { getSortedContentFromCollection } from "@/utils/content";
-import type { CollectionEntry } from "astro:content";
+import { getPortfolioEntries } from "@/lib/portfolio";
 
-const allEducationContent =
-  await getSortedContentFromCollection<CollectionEntry<"education">["data"]>(
-    "education",
-    "Published"
-  );
+const allEducationContent = await getPortfolioEntries("education");
 ---
 
 <h2>Education</h2>

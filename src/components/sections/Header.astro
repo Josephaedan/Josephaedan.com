@@ -1,11 +1,7 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import { getSortedContentFromCollection } from "@/utils/content";
-const mostRecentExperience =
-  await getSortedContentFromCollection<CollectionEntry<"experience">["data"]>(
-    "experience",
-    "Published"
-  ).then((content) => content[0]);
+import { getPortfolioEntries } from "@/lib/portfolio";
+
+const mostRecentExperience = await getPortfolioEntries("experience").then((content) => content[0]);
 ---
 
 <header>
