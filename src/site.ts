@@ -4,6 +4,8 @@ export const site = {
   description:
     "Portfolio of Joseph Aedan Marcus, a software developer and NUS Computer Science graduate: experience, projects and the tech stack behind each one.",
   email: "josephaedan@gmail.com",
+  /** The Dossier Air install that serves the resume and its embed. */
+  dossierUrl: "https://dossier.josephaedan.com",
   socialLinks: [
     "https://github.com/josephaedan",
     "https://www.linkedin.com/in/josephaedan/",
